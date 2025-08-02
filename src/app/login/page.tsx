@@ -81,9 +81,6 @@ export default function LoginPage() {
                 required
               />
             </div>
-            <p className="text-xs text-muted-foreground">
-              Hint: Use admin/admin or cashier/cashier
-            </p>
              <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? 'Signing In...' : 'Sign In'}
             </Button>
