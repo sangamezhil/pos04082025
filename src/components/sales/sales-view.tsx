@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useRef, useEffect } from "react";
@@ -151,7 +152,7 @@ export default function SalesView() {
                 onClick={() => addToCart(product)}
               >
                 <CardContent className="p-4 flex-1">
-                  <h3 className="font-semibold text-sm truncate">{product.name}</h3>
+                  <h3 className="font-semibold text-sm whitespace-normal">{product.name}</h3>
                   <p className="text-sm text-muted-foreground">₹{product.price.toFixed(2)}</p>
                 </CardContent>
               </Card>
