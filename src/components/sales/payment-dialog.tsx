@@ -66,7 +66,7 @@ export function PaymentDialog({
 
       toast({
         title: "Payment Successful",
-        description: `Sale of $${total.toFixed(2)} processed via ${paymentMethod}.`,
+        description: `Sale of ₹${total.toFixed(2)} processed via ${paymentMethod}.`,
       });
       
       setIsProcessing(false);
@@ -95,7 +95,7 @@ export function PaymentDialog({
         <div className="py-4">
           <div className="text-center mb-6">
             <p className="text-sm text-muted-foreground">Total Amount</p>
-            <p className="text-4xl font-bold tracking-tight">${total.toFixed(2)}</p>
+            <p className="text-4xl font-bold tracking-tight">₹{total.toFixed(2)}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <Button
@@ -124,7 +124,7 @@ export function PaymentDialog({
             onClick={handlePayment}
             disabled={!paymentMethod || isProcessing}
           >
-            {isProcessing ? "Processing..." : `Pay $${total.toFixed(2)}`}
+            {isProcessing ? "Processing..." : `Pay ₹${total.toFixed(2)}`}
           </Button>
         </DialogFooter>
       </DialogContent>

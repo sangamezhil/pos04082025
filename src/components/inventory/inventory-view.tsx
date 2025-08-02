@@ -101,7 +101,7 @@ export default function InventoryView() {
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>{product.category}</TableCell>
                   <TableCell className="hidden md:table-cell">
-                    ${product.price.toFixed(2)}
+                    ₹{product.price.toFixed(2)}
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
                     {product.stock}

@@ -115,7 +115,7 @@ export default function SalesView() {
                 </div>
                 <CardContent className="p-3 flex-1">
                   <h3 className="font-semibold text-sm truncate">{product.name}</h3>
-                  <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
+                  <p className="text-sm text-muted-foreground">₹{product.price.toFixed(2)}</p>
                 </CardContent>
               </Card>
             ))}
@@ -144,7 +144,7 @@ export default function SalesView() {
                     <div className="flex-1">
                       <p className="font-medium truncate">{item.name}</p>
                       <p className="text-sm text-muted-foreground">
-                        ${item.price.toFixed(2)}
+                        ₹{item.price.toFixed(2)}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -171,7 +171,7 @@ export default function SalesView() {
                       </Button>
                     </div>
                     <p className="font-medium w-16 text-right">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      ₹{(item.price * item.quantity).toFixed(2)}
                     </p>
                     <Button
                       variant="ghost"
@@ -192,15 +192,15 @@ export default function SalesView() {
           <div className="w-full space-y-2 text-sm">
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>₹{subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>Tax (8%)</span>
-              <span>${tax.toFixed(2)}</span>
+              <span>₹{tax.toFixed(2)}</span>
             </div>
             <div className="flex justify-between font-bold text-base">
               <span>Total</span>
-              <span>${total.toFixed(2)}</span>
+              <span>₹{total.toFixed(2)}</span>
             </div>
           </div>
           <Button

@@ -89,7 +89,7 @@ export default function ReportsView() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ${reportData.totalRevenue.toFixed(2)}
+              ₹{reportData.totalRevenue.toFixed(2)}
             </div>
             <p className="text-xs text-muted-foreground">All-time sales</p>
           </CardContent>
@@ -101,7 +101,7 @@ export default function ReportsView() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ${reportData.revenueToday.toFixed(2)}
+              ₹{reportData.revenueToday.toFixed(2)}
             </div>
             <p className="text-xs text-muted-foreground">
               Total for today
