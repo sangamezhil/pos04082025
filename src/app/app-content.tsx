@@ -105,7 +105,7 @@ export default function AppContent({
                 </DropdownMenuContent>
               </DropdownMenu>
             </header>
-            <main className="flex-1 p-4 md:p-6 flex flex-col">
+            <main className="flex-1 p-4 md:p-6 flex flex-col overflow-hidden">
               {children}
             </main>
           </SidebarInset>
