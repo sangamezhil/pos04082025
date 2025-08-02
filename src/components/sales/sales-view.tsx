@@ -7,7 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
-import { Plus, Minus, Trash2, XCircle, Search, Camera } from "lucide-react";
+import { Plus, Minus, Trash2, XCircle, Search, Barcode } from "lucide-react";
 import type { Product, CartItem } from "@/lib/types";
 import { PaymentDialog } from "./payment-dialog";
 import { useToast } from "@/hooks/use-toast";
@@ -126,7 +126,7 @@ export default function SalesView() {
             className="pl-10 pr-20"
           />
           <Button variant="outline" size="icon" className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8">
-            <Camera className="h-4 w-4" />
+            <Barcode className="h-4 w-4" />
             <span className="sr-only">Scan Barcode</span>
           </Button>
         </div>
