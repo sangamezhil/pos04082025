@@ -3,7 +3,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ShoppingCart, Package, BarChart2, History } from "lucide-react";
+import { ShoppingCart, Package, BarChart2, History, Users } from "lucide-react";
 
 import {
   SidebarContent,
@@ -18,6 +18,7 @@ const navItems = [
   { href: "/inventory", label: "Inventory", icon: Package, roles: ['admin'] },
   { href: "/reports", label: "Reports", icon: BarChart2, roles: ['admin', 'cashier'] },
   { href: "/history", label: "History", icon: History, roles: ['admin', 'cashier'] },
+  { href: "/users", label: "Users", icon: Users, roles: ['admin'] },
 ];
 
 export function SidebarNav() {

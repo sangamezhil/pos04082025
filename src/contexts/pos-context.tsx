@@ -2,11 +2,13 @@
 "use client";
 
 import React, { createContext, useContext, useReducer, ReactNode, useEffect } from 'react';
-import type { Product, Sale, CartItem, Payment } from '@/lib/types';
+import type { Product, Sale, CartItem, Payment, User } from '@/lib/types';
+import { initialUsers } from '@/lib/users';
 
 interface POSState {
   products: Product[];
   sales: Sale[];
+  users: User[];
 }
 
 type POSAction =
@@ -16,6 +18,9 @@ type POSAction =
   | { type: 'DELETE_PRODUCT'; payload: string }
   | { type: 'ADD_SALE'; payload: { sale: Sale; cart: CartItem[] } }
   | { type: 'UPDATE_SALE_PAYMENTS'; payload: { saleId: string; payments: Payment[] } }
+  | { type: 'ADD_USER'; payload: User }
+  | { type: 'UPDATE_USER'; payload: User }
+  | { type: 'DELETE_USER'; payload: string }
   | { type: 'SET_STATE'; payload: POSState };
 
 
@@ -33,6 +38,7 @@ const initialProducts: Product[] = [
 const initialState: POSState = {
   products: initialProducts,
   sales: [],
+  users: initialUsers,
 };
 
 const POSContext = createContext<{
@@ -84,6 +90,20 @@ const posReducer = (state: POSState, action: POSAction): POSState => {
         ),
       };
     }
+    case 'ADD_USER':
+      return { ...state, users: [...state.users, action.payload] };
+    case 'UPDATE_USER':
+      return {
+        ...state,
+        users: state.users.map((u) =>
+          u.id === action.payload.id ? action.payload : u
+        ),
+      };
+    case 'DELETE_USER':
+      return {
+        ...state,
+        users: state.users.filter((u) => u.id !== action.payload),
+      };
     case 'SET_STATE':
         return action.payload;
     default:
@@ -100,10 +120,16 @@ const getInitialState = (): POSState => {
         try {
             const parsedState = JSON.parse(savedState);
             // Dates need to be converted back to Date objects
-            parsedState.sales = parsedState.sales.map((sale: Sale) => ({
-                ...sale,
-                date: new Date(sale.date)
-            }));
+            if (parsedState.sales) {
+              parsedState.sales = parsedState.sales.map((sale: Sale) => ({
+                  ...sale,
+                  date: new Date(sale.date)
+              }));
+            }
+            // Add users to state if they don't exist from a previous version
+            if (!parsedState.users) {
+              parsedState.users = initialUsers;
+            }
             return parsedState;
         } catch (e) {
             console.error("Failed to parse state from localStorage", e);

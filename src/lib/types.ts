@@ -27,3 +27,11 @@ export interface Sale {
   payments: Payment[];
   date: Date;
 }
+
+export interface User {
+  id: string;
+  name: string;
+  username: string;
+  password?: string;
+  role: 'admin' | 'cashier';
+}
