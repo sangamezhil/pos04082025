@@ -124,7 +124,7 @@ export default function SalesView() {
 
   return (
     <div className="grid md:grid-cols-[1fr_350px] gap-8 h-full">
-      <div className="flex flex-col h-full overflow-hidden">
+      <div className="flex flex-col">
         <div className="mb-4">
           <h2 className="text-2xl font-bold tracking-tight">Products</h2>
           <p className="text-muted-foreground">Select products to add to the cart.</p>
@@ -143,7 +143,7 @@ export default function SalesView() {
             <span className="sr-only">Scan Barcode</span>
           </Button>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pr-4 flex-1 overflow-y-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {filteredProducts.map((product) => (
             <Card
               key={product.id}
@@ -172,8 +172,27 @@ export default function SalesView() {
             <span className="sr-only">Clear Cart</span>
           </Button>
         </CardHeader>
-        <ScrollArea className="flex-1">
-          <CardContent className="p-4 h-full">
+        <CardContent className="p-4 flex-1 flex flex-col">
+           {cart.length > 0 && (
+             <div className="flex-col pb-4">
+                <Separator className="mb-4" />
+                <div className="w-full space-y-2 text-sm">
+                  <div className="flex justify-between font-bold text-base">
+                    <span>Total</span>
+                    <span>₹{total.toFixed(2)}</span>
+                  </div>
+                </div>
+                <Button
+                  className="w-full mt-4"
+                  size="lg"
+                  disabled={cart.length === 0}
+                  onClick={() => setIsPaymentDialogOpen(true)}
+                >
+                  Process Payment
+                </Button>
+              </div>
+           )}
+          <ScrollArea className="flex-1">
             {cart.length === 0 ? (
               <div className="flex items-center justify-center h-full">
                 <p className="text-center text-muted-foreground py-16">
@@ -228,27 +247,8 @@ export default function SalesView() {
                 ))}
               </div>
             )}
-          </CardContent>
-        </ScrollArea>
-        {cart.length > 0 && (
-          <CardFooter className="flex-col p-4">
-            <Separator className="mb-4" />
-            <div className="w-full space-y-2 text-sm">
-              <div className="flex justify-between font-bold text-base">
-                <span>Total</span>
-                <span>₹{total.toFixed(2)}</span>
-              </div>
-            </div>
-            <Button
-              className="w-full mt-4"
-              size="lg"
-              disabled={cart.length === 0}
-              onClick={() => setIsPaymentDialogOpen(true)}
-            >
-              Process Payment
-            </Button>
-          </CardFooter>
-        )}
+          </ScrollArea>
+        </CardContent>
       </Card>
       <PaymentDialog
         isOpen={isPaymentDialogOpen}
