@@ -57,7 +57,7 @@ export default function UserManagementView() {
   };
 
   return (
-    <>
+    <AlertDialog open={!!userToDelete} onOpenChange={(open) => !open && setUserToDelete(null)}>
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">User Management</h2>
@@ -120,7 +120,10 @@ export default function UserManagementView() {
                         <AlertDialogTrigger asChild>
                            <DropdownMenuItem
                             className="text-destructive"
-                            onSelect={() => setUserToDelete(user)}
+                            onSelect={(e) => {
+                              e.preventDefault();
+                              setUserToDelete(user)
+                            }}
                             disabled={user.id === currentUser?.id}
                           >
                             <Trash2 className="mr-2 h-4 w-4" /> Delete
@@ -143,20 +146,18 @@ export default function UserManagementView() {
         allUsers={state.users}
       />
       
-      <AlertDialog open={!!userToDelete} onOpenChange={(open) => !open && setUserToDelete(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the user <span className="font-bold">{userToDelete?.username}</span>.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteUser}>Delete</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+          <AlertDialogDescription>
+            This action cannot be undone. This will permanently delete the user <span className="font-bold">{userToDelete?.username}</span>.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDeleteUser}>Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
