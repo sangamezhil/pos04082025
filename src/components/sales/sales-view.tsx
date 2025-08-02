@@ -82,12 +82,10 @@ export default function SalesView() {
     setCart([]);
   }
 
-  const subtotal = cart.reduce(
+  const total = cart.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0
   );
-  const tax = subtotal * 0.08; // 8% tax
-  const total = subtotal + tax;
 
   return (
     <div className="grid md:grid-cols-[1fr_350px] gap-8 h-[calc(100vh-theme(spacing.28))]">
@@ -190,17 +188,13 @@ export default function SalesView() {
         <CardFooter className="flex-col mt-auto p-4">
           <Separator className="mb-4" />
           <div className="w-full space-y-2 text-sm">
-            <div className="flex justify-between">
-              <span>Subtotal</span>
-              <span>₹{subtotal.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Tax (8%)</span>
-              <span>₹{tax.toFixed(2)}</span>
-            </div>
             <div className="flex justify-between font-bold text-base">
               <span>Total</span>
               <span>₹{total.toFixed(2)}</span>
+            </div>
+             <div className="flex justify-between text-muted-foreground">
+              <span></span>
+              <span>Sale price includes GST 18%</span>
             </div>
           </div>
           <Button
