@@ -41,13 +41,16 @@ export function PaymentDialog({
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
   const addButtonRef = useRef<HTMLButtonElement>(null);
+  const amountInputRef = useRef<HTMLInputElement>(null);
 
   const paidAmount = useMemo(() => {
     return payments.reduce((acc, p) => acc + p.amount, 0);
   }, [payments]);
 
   const remainingAmount = useMemo(() => {
-    return total - paidAmount;
+    // Use a small tolerance for floating point comparisons
+    const diff = total - paidAmount;
+    return diff < 0.001 ? 0 : diff;
   }, [total, paidAmount]);
 
   useEffect(() => {
@@ -55,22 +58,25 @@ export function PaymentDialog({
       // When dialog opens, reset state
       setPayments([]);
       setCurrentPaymentMethod('cash');
-      setCurrentAmount("");
+      setCurrentAmount(total > 0 ? total : "");
       setIsProcessing(false);
     }
-  }, [isOpen]);
+  }, [isOpen, total]);
   
   useEffect(() => {
-    if(remainingAmount > 0) {
+    if (isOpen && remainingAmount > 0) {
        setCurrentAmount(remainingAmount);
+       amountInputRef.current?.focus();
+       amountInputRef.current?.select();
     }
-  }, [remainingAmount, payments]);
+  }, [isOpen, remainingAmount]);
   
   useEffect(() => {
-    if (currentAmount && addButtonRef.current) {
+     if (currentAmount && addButtonRef.current) {
       addButtonRef.current.focus();
     }
   }, [currentAmount]);
+
 
   const handleAddPayment = () => {
     const amount = Number(currentAmount);
@@ -88,7 +94,6 @@ export function PaymentDialog({
     }
 
     setPayments([...payments, { method: currentPaymentMethod, amount }]);
-    setCurrentAmount("");
     setCurrentPaymentMethod('cash');
   };
   
@@ -141,6 +146,13 @@ export function PaymentDialog({
     }
   }
 
+  const handleAmountKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleAddPayment();
+    }
+  }
+
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -162,7 +174,9 @@ export function PaymentDialog({
               </div>
               <div className="p-4 border rounded-lg text-center">
                   <p className="text-sm text-muted-foreground">Remaining</p>
-                  <p className="text-2xl font-bold text-red-600">₹{remainingAmount.toFixed(2)}</p>
+                  <p className={cn("text-2xl font-bold", remainingAmount > 0 ? "text-red-600" : "text-muted-foreground")}>
+                    ₹{remainingAmount.toFixed(2)}
+                  </p>
               </div>
           </div>
           
@@ -208,19 +222,20 @@ export function PaymentDialog({
 
               <div className="flex gap-2">
                 <Input 
+                  ref={amountInputRef}
                   type="number"
                   placeholder="Amount"
                   value={currentAmount}
                   onChange={(e) => setCurrentAmount(e.target.value)}
+                  onKeyDown={handleAmountKeyDown}
                   className="text-lg h-12"
-                  autoFocus
                 />
                 <Button
                   ref={addButtonRef}
                   size="icon" 
                   className="h-12 w-12"
                   onClick={handleAddPayment}
-                  disabled={!currentPaymentMethod || !currentAmount}
+                  disabled={!currentPaymentMethod || !currentAmount || Number(currentAmount) <= 0}
                 >
                   <Plus />
                 </Button>
