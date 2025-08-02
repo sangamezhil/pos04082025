@@ -9,11 +9,13 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { usePOS } from '@/contexts/pos-context';
 
 export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const { login } = useAuth();
+  const { state: posState } = usePOS();
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
@@ -52,7 +54,7 @@ export default function LoginPage() {
                 <path d="M11 10h2v6h-2zm0 8h2v2h-2z" />
               </svg>
           </div>
-          <CardTitle className="text-2xl text-center">Welcome to RetailFlow</CardTitle>
+          <CardTitle className="text-2xl text-center">Welcome to {posState.companyProfile.name}</CardTitle>
           <CardDescription className="text-center">Please sign in to continue.</CardDescription>
         </CardHeader>
         <CardContent>

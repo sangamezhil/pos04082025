@@ -1,28 +1,25 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
-
-// Mock data, in a real app this would come from a database
-const initialProfile = {
-    name: 'RetailFlow Inc.',
-    address: '123 Market Street, Suite 456, San Francisco, CA 94103',
-    phone: '(123) 456-7890',
-    email: 'contact@retailflow.com',
-    website: 'https://www.retailflow.com',
-    taxId: 'TIN-123-456-789',
-};
+import { usePOS } from '@/contexts/pos-context';
+import type { CompanyProfile } from '@/lib/types';
 
 export default function CompanyProfileView() {
-  const [profile, setProfile] = useState(initialProfile);
+  const { state, dispatch } = usePOS();
+  const [profile, setProfile] = useState<CompanyProfile>(state.companyProfile);
   const [isEditing, setIsEditing] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    setProfile(state.companyProfile);
+  }, [state.companyProfile]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -30,13 +27,17 @@ export default function CompanyProfileView() {
   }
 
   const handleSaveChanges = () => {
-    // Here you would typically dispatch an action to save the data
-    console.log("Saving profile:", profile);
+    dispatch({ type: 'UPDATE_COMPANY_PROFILE', payload: profile });
     toast({
         title: "Profile Updated",
         description: "Company profile has been saved successfully.",
     });
     setIsEditing(false);
+  }
+
+  const handleCancel = () => {
+    setIsEditing(false);
+    setProfile(state.companyProfile);
   }
 
   return (
@@ -90,7 +91,7 @@ export default function CompanyProfileView() {
             </div>
             {isEditing && (
                 <div className="flex justify-end gap-2">
-                    <Button variant="outline" onClick={() => { setIsEditing(false); setProfile(initialProfile); }}>Cancel</Button>
+                    <Button variant="outline" onClick={handleCancel}>Cancel</Button>
                     <Button onClick={handleSaveChanges}>Save Changes</Button>
                 </div>
             )}

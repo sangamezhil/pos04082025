@@ -2,13 +2,14 @@
 "use client";
 
 import React, { createContext, useContext, useReducer, ReactNode, useEffect } from 'react';
-import type { Product, Sale, CartItem, Payment, User } from '@/lib/types';
+import type { Product, Sale, CartItem, Payment, User, CompanyProfile } from '@/lib/types';
 import { initialUsers } from '@/lib/users';
 
 interface POSState {
   products: Product[];
   sales: Sale[];
   users: User[];
+  companyProfile: CompanyProfile;
 }
 
 type POSAction =
@@ -21,6 +22,7 @@ type POSAction =
   | { type: 'ADD_USER'; payload: User }
   | { type: 'UPDATE_USER'; payload: User }
   | { type: 'DELETE_USER'; payload: string }
+  | { type: 'UPDATE_COMPANY_PROFILE'; payload: CompanyProfile }
   | { type: 'SET_STATE'; payload: POSState };
 
 
@@ -35,10 +37,20 @@ const initialProducts: Product[] = [
   { id: '8', name: 'Sneakers', price: 55.00, stock: 20, category: 'Footwear', imageUrl: 'https://images.unsplash.com/photo-1542325059222-f8a794ccf28d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxGb290d2VhciUyMFNuZWFrZXJzfGVufDB8fHx8MTc1NDEzOTMzN3ww&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890130' },
 ];
 
+const initialCompanyProfile: CompanyProfile = {
+    name: 'RetailFlow Inc.',
+    address: '123 Market Street, Suite 456, San Francisco, CA 94103',
+    phone: '(123) 456-7890',
+    email: 'contact@retailflow.com',
+    website: 'https://www.retailflow.com',
+    taxId: 'TIN-123-456-789',
+};
+
 const initialState: POSState = {
   products: initialProducts,
   sales: [],
   users: initialUsers,
+  companyProfile: initialCompanyProfile,
 };
 
 const POSContext = createContext<{
@@ -104,6 +116,11 @@ const posReducer = (state: POSState, action: POSAction): POSState => {
         ...state,
         users: state.users.filter((u) => u.id !== action.payload),
       };
+    case 'UPDATE_COMPANY_PROFILE':
+      return {
+        ...state,
+        companyProfile: action.payload
+      };
     case 'SET_STATE':
         return action.payload;
     default:
@@ -129,6 +146,9 @@ const getInitialState = (): POSState => {
             // Add users to state if they don't exist from a previous version
             if (!parsedState.users) {
               parsedState.users = initialUsers;
+            }
+            if (!parsedState.companyProfile) {
+                parsedState.companyProfile = initialCompanyProfile;
             }
             return parsedState;
         } catch (e) {

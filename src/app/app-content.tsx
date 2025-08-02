@@ -13,6 +13,7 @@ import { LogOut, PanelLeft, User as UserIcon, ChevronDown, Building } from 'luci
 import LoginPage from './login/page';
 import ProtectedRoute from './protected-route';
 import Link from 'next/link';
+import { usePOS } from '@/contexts/pos-context';
 
 export default function AppContent({
   children,
@@ -21,6 +22,7 @@ export default function AppContent({
 }>) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const { state: posState } = usePOS();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -60,7 +62,7 @@ export default function AppContent({
                   <path d="M11 10h2v6h-2zm0 8h2v2h-2z" />
                 </svg>
                 <span className="ml-2 font-bold group-data-[collapsible=icon]:hidden">
-                  RetailFlow
+                  {posState.companyProfile.name}
                 </span>
               </Button>
             </SidebarHeader>

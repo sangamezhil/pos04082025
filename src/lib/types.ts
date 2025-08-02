@@ -35,3 +35,12 @@ export interface User {
   password?: string;
   role: 'admin' | 'cashier';
 }
+
+export interface CompanyProfile {
+  name: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
+  taxId: string;
+}
