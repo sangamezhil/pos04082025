@@ -105,9 +105,21 @@ export default function SalesView() {
 
   const filteredProducts = useMemo(() => {
     return state.products.filter(product =>
-      product.name.toLowerCase().includes(searchTerm.toLowerCase())
+      product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (product.barcode && product.barcode.includes(searchTerm))
     );
   }, [state.products, searchTerm]);
+
+  // Auto-add to cart if search term matches a single barcode
+  useEffect(() => {
+    if (searchTerm.length > 3) { // Aribtrary length to avoid matching on short inputs
+      const matchingProducts = state.products.filter(p => p.barcode === searchTerm);
+      if (matchingProducts.length === 1) {
+        addToCart(matchingProducts[0]);
+        setSearchTerm(""); // Clear search after adding
+      }
+    }
+  }, [searchTerm, state.products]);
 
   return (
     <div className="grid md:grid-cols-[1fr_350px] gap-8 h-[calc(100vh-theme(spacing.28))]">

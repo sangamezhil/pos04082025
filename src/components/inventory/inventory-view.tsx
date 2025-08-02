@@ -25,27 +25,33 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ProductDialog } from "./product-dialog";
+import { BulkImportDialog } from "./bulk-import-dialog";
 import type { Product } from "@/lib/types";
-import { MoreHorizontal, PlusCircle, Trash2, Pencil } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash2, Pencil, Upload } from "lucide-react";
 import Image from "next/image";
 
 export default function InventoryView() {
   const { state, dispatch } = usePOS();
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isProductDialogOpen, setIsProductDialogOpen] = useState(false);
+  const [isBulkImportDialogOpen, setIsBulkImportDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | undefined>(undefined);
 
   const handleAddProduct = () => {
     setEditingProduct(undefined);
-    setIsDialogOpen(true);
+    setIsProductDialogOpen(true);
   };
 
   const handleEditProduct = (product: Product) => {
     setEditingProduct(product);
-    setIsDialogOpen(true);
+    setIsProductDialogOpen(true);
   };
 
   const handleDeleteProduct = (productId: string) => {
     dispatch({ type: "DELETE_PRODUCT", payload: productId });
+  };
+  
+  const handleBulkImport = () => {
+    setIsBulkImportDialogOpen(true);
   };
 
   return (
@@ -57,9 +63,14 @@ export default function InventoryView() {
             Manage your products here.
           </p>
         </div>
-        <Button onClick={handleAddProduct}>
-          <PlusCircle className="mr-2 h-4 w-4" /> Add Product
-        </Button>
+        <div className="flex gap-2">
+          <Button onClick={handleBulkImport} variant="outline">
+            <Upload className="mr-2 h-4 w-4" /> Bulk Import
+          </Button>
+          <Button onClick={handleAddProduct}>
+            <PlusCircle className="mr-2 h-4 w-4" /> Add Product
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -78,6 +89,7 @@ export default function InventoryView() {
                 </TableHead>
                 <TableHead>Name</TableHead>
                 <TableHead>Category</TableHead>
+                <TableHead className="hidden md:table-cell">Barcode</TableHead>
                 <TableHead className="hidden md:table-cell">Price</TableHead>
                 <TableHead className="hidden md:table-cell">Stock</TableHead>
                 <TableHead>
@@ -100,6 +112,7 @@ export default function InventoryView() {
                   </TableCell>
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>{product.category}</TableCell>
+                  <TableCell className="hidden md:table-cell">{product.barcode}</TableCell>
                   <TableCell className="hidden md:table-cell">
                     ₹{product.price.toFixed(2)}
                   </TableCell>
@@ -140,9 +153,13 @@ export default function InventoryView() {
         </CardContent>
       </Card>
       <ProductDialog
-        isOpen={isDialogOpen}
-        setIsOpen={setIsDialogOpen}
+        isOpen={isProductDialogOpen}
+        setIsOpen={setIsProductDialogOpen}
         product={editingProduct}
+      />
+      <BulkImportDialog
+        isOpen={isBulkImportDialogOpen}
+        setIsOpen={setIsBulkImportDialogOpen}
       />
     </>
   );

@@ -30,6 +30,7 @@ const productSchema = z.object({
   category: z.string().min(1, "Category is required"),
   price: z.coerce.number().min(0.01, "Price must be positive"),
   stock: z.coerce.number().int().min(0, "Stock cannot be negative"),
+  barcode: z.string().optional(),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -54,12 +55,14 @@ export function ProductDialog({
           category: product.category,
           price: product.price,
           stock: product.stock,
+          barcode: product.barcode,
         }
       : {
           name: "",
           category: "",
           price: 0,
           stock: 0,
+          barcode: "",
         },
   });
 
@@ -72,12 +75,14 @@ export function ProductDialog({
               category: product.category,
               price: product.price,
               stock: product.stock,
+              barcode: product.barcode,
             }
           : {
               name: "",
               category: "",
               price: 0,
               stock: 0,
+              barcode: "",
             }
       );
     }
@@ -94,7 +99,7 @@ export function ProductDialog({
         type: "ADD_PRODUCT",
         payload: {
           id: new Date().toISOString(),
-          imageUrl: "https://placehold.co/300x300.png",
+          imageUrl: `https://placehold.co/300x300.png?text=${encodeURIComponent(data.name)}`,
           ...data,
         },
       });
@@ -136,6 +141,19 @@ export function ProductDialog({
                   <FormLabel>Category</FormLabel>
                   <FormControl>
                     <Input placeholder="e.g. Apparel" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="barcode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Barcode (optional)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g. 1234567890123" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
