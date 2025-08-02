@@ -57,8 +57,8 @@ export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
         const json = XLSX.utils.sheet_to_json<any>(worksheet);
         
         const newProducts: Product[] = json.map((row, index) => {
-            if (!row.name || !row.price || !row.stock || !row.category) {
-                throw new Error(`Row ${index + 2} is missing required fields (name, price, stock, category).`);
+            if (!row.name || !row.price || !row.stock || !row.category || !row.barcode) {
+                throw new Error(`Row ${index + 2} is missing required fields (name, price, stock, category, barcode).`);
             }
             return {
                 id: new Date().toISOString() + `-${index}`,
@@ -66,8 +66,8 @@ export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
                 price: Number(row.price),
                 stock: Number(row.stock),
                 category: String(row.category),
-                barcode: row.barcode ? String(row.barcode) : undefined,
-                imageUrl: `https://placehold.co/300x300.png?text=${encodeURIComponent(row.name)}`,
+                barcode: String(row.barcode),
+                imageUrl: `https://placehold.co/300x300.png/png?text=${encodeURIComponent(row.name)}`,
             };
         });
 
@@ -115,8 +115,7 @@ export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
                 <p className="text-sm font-medium">File Format Instructions:</p>
                 <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                     <li>The first row of your Excel sheet must be the header.</li>
-                    <li>Required columns: <strong>name</strong>, <strong>price</strong>, <strong>stock</strong>, <strong>category</strong>.</li>
-                    <li>Optional column: <strong>barcode</strong>.</li>
+                    <li>Required columns: <strong>name</strong>, <strong>price</strong>, <strong>stock</strong>, <strong>category</strong>, <strong>barcode</strong>.</li>
                     <li>Ensure data types are correct (e.g., price and stock are numbers).</li>
                 </ul>
             </div>

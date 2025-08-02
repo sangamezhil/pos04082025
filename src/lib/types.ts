@@ -5,7 +5,7 @@ export interface Product {
   stock: number;
   imageUrl: string;
   category: string;
-  barcode?: string;
+  barcode: string;
 }
 
 export interface CartItem {

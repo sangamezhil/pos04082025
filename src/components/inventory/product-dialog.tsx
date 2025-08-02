@@ -30,7 +30,7 @@ const productSchema = z.object({
   category: z.string().min(1, "Category is required"),
   price: z.coerce.number().min(0.01, "Price must be positive"),
   stock: z.coerce.number().int().min(0, "Stock cannot be negative"),
-  barcode: z.string().optional(),
+  barcode: z.string().min(1, "Barcode is required"),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -99,7 +99,7 @@ export function ProductDialog({
         type: "ADD_PRODUCT",
         payload: {
           id: new Date().toISOString(),
-          imageUrl: `https://placehold.co/300x300.png?text=${encodeURIComponent(data.name)}`,
+          imageUrl: `https://placehold.co/300x300.png/png?text=${encodeURIComponent(data.name)}`,
           ...data,
         },
       });
@@ -151,7 +151,7 @@ export function ProductDialog({
               name="barcode"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Barcode (optional)</FormLabel>
+                  <FormLabel>Barcode</FormLabel>
                   <FormControl>
                     <Input placeholder="e.g. 1234567890123" {...field} />
                   </FormControl>
