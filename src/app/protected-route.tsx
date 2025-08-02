@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 const rolePermissions: Record<string, string[]> = {
-    admin: ['/', '/inventory', '/reports', '/history', '/users'],
+    admin: ['/', '/inventory', '/reports', '/history', '/users', '/profile'],
     cashier: ['/', '/history', '/reports'],
 };
 

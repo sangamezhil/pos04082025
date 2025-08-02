@@ -9,9 +9,10 @@ import { SidebarNav } from '@/components/sidebar-nav';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { LogOut, PanelLeft, User as UserIcon, ChevronDown } from 'lucide-react';
+import { LogOut, PanelLeft, User as UserIcon, ChevronDown, Building } from 'lucide-react';
 import LoginPage from './login/page';
 import ProtectedRoute from './protected-route';
+import Link from 'next/link';
 
 export default function AppContent({
   children,
@@ -87,6 +88,14 @@ export default function AppContent({
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>{user?.name}</DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  {user?.role === 'admin' && (
+                    <Link href="/profile">
+                      <DropdownMenuItem>
+                        <Building className="mr-2 h-4 w-4" />
+                        <span>Company Profile</span>
+                      </DropdownMenuItem>
+                    </Link>
+                  )}
                   <DropdownMenuItem onClick={logout}>
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Log out</span>
