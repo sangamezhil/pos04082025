@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 
 const rolePermissions: Record<string, string[]> = {
     admin: ['/', '/inventory', '/reports', '/history'],
-    cashier: ['/', '/history'],
+    cashier: ['/', '/history', '/reports'],
 };
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {

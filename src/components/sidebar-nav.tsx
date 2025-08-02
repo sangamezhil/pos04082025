@@ -16,7 +16,7 @@ import { useAuth } from "@/contexts/auth-context";
 const navItems = [
   { href: "/", label: "Sales", icon: ShoppingCart, roles: ['admin', 'cashier'] },
   { href: "/inventory", label: "Inventory", icon: Package, roles: ['admin'] },
-  { href: "/reports", label: "Reports", icon: BarChart2, roles: ['admin'] },
+  { href: "/reports", label: "Reports", icon: BarChart2, roles: ['admin', 'cashier'] },
   { href: "/history", label: "History", icon: History, roles: ['admin', 'cashier'] },
 ];
 
