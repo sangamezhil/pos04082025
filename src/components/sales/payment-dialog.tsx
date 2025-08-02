@@ -35,7 +35,7 @@ export function PaymentDialog({
 }: PaymentDialogProps) {
   const { dispatch } = usePOS();
   const [payments, setPayments] = useState<Payment[]>([]);
-  const [currentPaymentMethod, setCurrentPaymentMethod] = useState<'cash' | 'upi' | null>(null);
+  const [currentPaymentMethod, setCurrentPaymentMethod] = useState<'cash' | 'upi'>('cash');
   const [currentAmount, setCurrentAmount] = useState<number | string>("");
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
@@ -52,17 +52,17 @@ export function PaymentDialog({
     if (isOpen) {
       // When dialog opens, reset state
       setPayments([]);
-      setCurrentPaymentMethod(null);
+      setCurrentPaymentMethod('cash');
       setCurrentAmount("");
       setIsProcessing(false);
     }
   }, [isOpen]);
   
   useEffect(() => {
-    if(remainingAmount > 0 && !currentPaymentMethod) {
+    if(remainingAmount > 0) {
        setCurrentAmount(remainingAmount);
     }
-  }, [remainingAmount, currentPaymentMethod]);
+  }, [remainingAmount, payments]);
 
   const handleAddPayment = () => {
     const amount = Number(currentAmount);
@@ -74,14 +74,14 @@ export function PaymentDialog({
       toast({ title: "Enter a valid amount", variant: "destructive" });
       return;
     }
-    if (amount > remainingAmount) {
+    if (amount > remainingAmount + 0.001) { // Add tolerance for float precision
       toast({ title: "Amount exceeds remaining balance", description: `Remaining: ₹${remainingAmount.toFixed(2)}`, variant: "destructive" });
       return;
     }
 
     setPayments([...payments, { method: currentPaymentMethod, amount }]);
     setCurrentAmount("");
-    setCurrentPaymentMethod(null);
+    setCurrentPaymentMethod('cash');
   };
   
   const removePayment = (index: number) => {
