@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo } from "react";
@@ -13,7 +14,7 @@ import {
   ResponsiveContainer,
   LabelList
 } from "recharts";
-import { DollarSign, ShoppingBag, Package } from "lucide-react";
+import { DollarSign, ShoppingBag, Package, CreditCard } from "lucide-react";
 import {
   ChartContainer,
   ChartTooltipContent,
@@ -37,6 +38,13 @@ export default function ReportsView() {
 
     const totalRevenue = state.sales.reduce((acc, sale) => acc + sale.total, 0);
     const revenueToday = salesToday.reduce((acc, sale) => acc + sale.total, 0);
+    const revenueTodayCash = salesToday
+      .filter(s => s.paymentMethod === 'cash')
+      .reduce((acc, sale) => acc + sale.total, 0);
+    const revenueTodayUpi = salesToday
+      .filter(s => s.paymentMethod === 'upi')
+      .reduce((acc, sale) => acc + sale.total, 0);
+
 
     const productSales: { [key: string]: { name: string; quantity: number } } = {};
     state.sales.forEach((sale) => {
@@ -59,6 +67,8 @@ export default function ReportsView() {
     return {
       totalRevenue,
       revenueToday,
+      revenueTodayCash,
+      revenueTodayUpi,
       salesTodayCount: salesToday.length,
       salesThisWeekCount: salesThisWeek.length,
       topSellingProducts,
@@ -81,8 +91,8 @@ export default function ReportsView() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
-        <Card>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 mb-6">
+        <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -96,15 +106,29 @@ export default function ReportsView() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Revenue Today</CardTitle>
+            <CardTitle className="text-sm font-medium">Cash Sales (Today)</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ₹{reportData.revenueToday.toFixed(2)}
+              ₹{reportData.revenueTodayCash.toFixed(2)}
             </div>
             <p className="text-xs text-muted-foreground">
-              Total for today
+              Total cash for today
+            </p>
+          </CardContent>
+        </Card>
+         <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">UPI Sales (Today)</CardTitle>
+            <CreditCard className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              ₹{reportData.revenueTodayUpi.toFixed(2)}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Total UPI for today
             </p>
           </CardContent>
         </Card>
