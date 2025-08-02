@@ -123,8 +123,8 @@ export default function SalesView() {
   }, [searchTerm, state.products]);
 
   return (
-    <div className="grid md:grid-cols-[1fr_350px] gap-8 flex-1 h-full overflow-hidden">
-      <div className="flex flex-col">
+    <div className="grid md:grid-cols-[1fr_350px] gap-8 h-full overflow-hidden">
+      <div className="flex flex-col h-full overflow-hidden">
         <div className="mb-4">
           <h2 className="text-2xl font-bold tracking-tight">Products</h2>
           <p className="text-muted-foreground">Select products to add to the cart.</p>
@@ -143,27 +143,25 @@ export default function SalesView() {
             <span className="sr-only">Scan Barcode</span>
           </Button>
         </div>
-        <ScrollArea className="flex-1">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pr-4">
-            {filteredProducts.map((product) => (
-              <Card
-                key={product.id}
-                className="cursor-pointer hover:shadow-lg transition-shadow duration-200 flex flex-col justify-center text-center"
-                onClick={() => addToCart(product)}
-              >
-                <CardContent className="p-4 flex-1">
-                  <h3 className="font-semibold text-sm whitespace-normal">{product.name}</h3>
-                  <p className="text-sm text-muted-foreground">₹{product.price.toFixed(2)}</p>
-                </CardContent>
-              </Card>
-            ))}
-             {filteredProducts.length === 0 && (
-              <div className="col-span-full text-center py-10">
-                <p className="text-muted-foreground">No products found for "{searchTerm}"</p>
-              </div>
-            )}
-          </div>
-        </ScrollArea>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pr-4">
+          {filteredProducts.map((product) => (
+            <Card
+              key={product.id}
+              className="cursor-pointer hover:shadow-lg transition-shadow duration-200 flex flex-col justify-center text-center"
+              onClick={() => addToCart(product)}
+            >
+              <CardContent className="p-4 flex-1">
+                <h3 className="font-semibold text-sm whitespace-normal">{product.name}</h3>
+                <p className="text-sm text-muted-foreground">₹{product.price.toFixed(2)}</p>
+              </CardContent>
+            </Card>
+          ))}
+           {filteredProducts.length === 0 && (
+            <div className="col-span-full text-center py-10">
+              <p className="text-muted-foreground">No products found for "{searchTerm}"</p>
+            </div>
+          )}
+        </div>
       </div>
 
       <Card className="flex flex-col h-full">
