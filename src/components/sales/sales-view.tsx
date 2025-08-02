@@ -123,7 +123,7 @@ export default function SalesView() {
   }, [searchTerm, state.products]);
 
   return (
-    <div className="grid md:grid-cols-[1fr_350px] gap-8 h-[calc(100vh-theme(spacing.28))]">
+    <div className="grid md:grid-cols-[1fr_350px] gap-8 h-full">
       <div className="flex flex-col">
         <div className="mb-4">
           <h2 className="text-2xl font-bold tracking-tight">Products</h2>

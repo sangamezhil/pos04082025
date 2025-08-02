@@ -68,8 +68,8 @@ export default function AppContent({
             </SidebarHeader>
             <SidebarNav />
           </Sidebar>
-          <SidebarInset className="flex-1">
-            <header className="flex h-14 items-center gap-4 border-b bg-card px-4 md:px-6">
+          <SidebarInset className="flex-1 flex flex-col">
+            <header className="flex h-14 items-center gap-4 border-b bg-card px-4 md:px-6 flex-shrink-0">
               <SidebarTrigger className="md:hidden">
                 <PanelLeft />
               </SidebarTrigger>
@@ -105,7 +105,7 @@ export default function AppContent({
                 </DropdownMenuContent>
               </DropdownMenu>
             </header>
-            <main className="flex-1 p-4 md:p-6">
+            <main className="flex-1 p-4 md:p-6 overflow-y-auto">
               {children}
             </main>
           </SidebarInset>
