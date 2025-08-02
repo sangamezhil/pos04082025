@@ -24,7 +24,7 @@ interface BulkImportDialogProps {
 }
 
 export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
-  const { dispatch } = usePOS();
+  const { dispatch, state } = usePOS();
   const { toast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -55,10 +55,16 @@ export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
         const sheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[sheetName];
         const json = XLSX.utils.sheet_to_json<any>(worksheet);
+
+        const existingBarcodes = new Set(state.products.map(p => p.barcode));
         
         const newProducts: Product[] = json.map((row, index) => {
+            const rowNum = index + 2;
             if (!row.name || !row.price || !row.stock || !row.category || !row.barcode) {
-                throw new Error(`Row ${index + 2} is missing required fields (name, price, stock, category, barcode).`);
+                throw new Error(`Row ${rowNum} is missing required fields (name, price, stock, category, barcode).`);
+            }
+            if (existingBarcodes.has(String(row.barcode))) {
+                throw new Error(`Row ${rowNum} has a duplicate barcode: ${row.barcode}.`);
             }
             return {
                 id: new Date().toISOString() + `-${index}`,
@@ -67,7 +73,7 @@ export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
                 stock: Number(row.stock),
                 category: String(row.category),
                 barcode: String(row.barcode),
-                imageUrl: `https://placehold.co/300x300.png/png?text=${encodeURIComponent(row.name)}`,
+                imageUrl: `https://placehold.co/300x300.png?text=${encodeURIComponent(row.name)}`,
             };
         });
 
@@ -116,6 +122,7 @@ export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
                 <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                     <li>The first row of your Excel sheet must be the header.</li>
                     <li>Required columns: <strong>name</strong>, <strong>price</strong>, <strong>stock</strong>, <strong>category</strong>, <strong>barcode</strong>.</li>
+                    <li>The <strong>barcode</strong> for each product must be unique.</li>
                     <li>Ensure data types are correct (e.g., price and stock are numbers).</li>
                 </ul>
             </div>

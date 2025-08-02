@@ -1,3 +1,4 @@
+
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -10,21 +11,31 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
+import { useAuth } from "@/contexts/auth-context";
 
 const navItems = [
-  { href: "/", label: "Sales", icon: ShoppingCart },
-  { href: "/inventory", label: "Inventory", icon: Package },
-  { href: "/reports", label: "Reports", icon: BarChart2 },
-  { href: "/history", label: "History", icon: History },
+  { href: "/", label: "Sales", icon: ShoppingCart, roles: ['admin', 'cashier'] },
+  { href: "/inventory", label: "Inventory", icon: Package, roles: ['admin'] },
+  { href: "/reports", label: "Reports", icon: BarChart2, roles: ['admin'] },
+  { href: "/history", label: "History", icon: History, roles: ['admin', 'cashier'] },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { user } = useAuth();
+
+  const accessibleNavItems = navItems.filter(item => 
+    user && item.roles.includes(user.role)
+  );
+
+  if (!user) {
+    return null;
+  }
 
   return (
     <SidebarContent>
       <SidebarMenu>
-        {navItems.map((item) => (
+        {accessibleNavItems.map((item) => (
           <SidebarMenuItem key={item.href}>
             <Link href={item.href}>
               <SidebarMenuButton

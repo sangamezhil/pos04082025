@@ -1,6 +1,7 @@
+
 "use client";
 
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import React, { createContext, useContext, useReducer, ReactNode, useEffect } from 'react';
 import type { Product, Sale, CartItem, Payment } from '@/lib/types';
 
 interface POSState {
@@ -14,7 +15,9 @@ type POSAction =
   | { type: 'UPDATE_PRODUCT'; payload: Product }
   | { type: 'DELETE_PRODUCT'; payload: string }
   | { type: 'ADD_SALE'; payload: { sale: Sale; cart: CartItem[] } }
-  | { type: 'UPDATE_SALE_PAYMENTS'; payload: { saleId: string; payments: Payment[] } };
+  | { type: 'UPDATE_SALE_PAYMENTS'; payload: { saleId: string; payments: Payment[] } }
+  | { type: 'SET_STATE'; payload: POSState };
+
 
 const initialProducts: Product[] = [
   { id: '1', name: 'Classic T-Shirt', price: 15.99, stock: 50, category: 'Apparel', imageUrl: 'https://images.unsplash.com/photo-1564864310852-e1e98eb07010?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBcHBhcmVsJTIwQ2xhc3NpYyUyMFQtU2hpcnR8ZW58MHx8fHwxNzU0MTM5MzM4fDA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890123' },
@@ -42,7 +45,10 @@ const posReducer = (state: POSState, action: POSAction): POSState => {
     case 'ADD_PRODUCT':
       return { ...state, products: [...state.products, action.payload] };
     case 'BULK_ADD_PRODUCTS':
-      return { ...state, products: [...state.products, ...action.payload] };
+        // Avoid duplicates by checking barcode
+        const existingBarcodes = new Set(state.products.map(p => p.barcode));
+        const newProducts = action.payload.filter(p => !existingBarcodes.has(p.barcode));
+      return { ...state, products: [...state.products, ...newProducts] };
     case 'UPDATE_PRODUCT':
       return {
         ...state,
@@ -78,13 +84,43 @@ const posReducer = (state: POSState, action: POSAction): POSState => {
         ),
       };
     }
+    case 'SET_STATE':
+        return action.payload;
     default:
       return state;
   }
 };
 
+const getInitialState = (): POSState => {
+    if (typeof window === 'undefined') {
+        return initialState;
+    }
+    const savedState = localStorage.getItem('posState');
+    if (savedState) {
+        try {
+            const parsedState = JSON.parse(savedState);
+            // Dates need to be converted back to Date objects
+            parsedState.sales = parsedState.sales.map((sale: Sale) => ({
+                ...sale,
+                date: new Date(sale.date)
+            }));
+            return parsedState;
+        } catch (e) {
+            console.error("Failed to parse state from localStorage", e);
+            return initialState;
+        }
+    }
+    return initialState;
+};
+
+
 export const POSProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer(posReducer, initialState);
+  const [state, dispatch] = useReducer(posReducer, getInitialState());
+
+  useEffect(() => {
+    localStorage.setItem('posState', JSON.stringify(state));
+  }, [state]);
+
   return (
     <POSContext.Provider value={{ state, dispatch }}>
       {children}
