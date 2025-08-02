@@ -28,6 +28,20 @@ export default function HistoryView() {
   const { state } = usePOS();
   const [selectedSale, setSelectedSale] = useState<Sale | null>(null);
 
+  // This is a bit of a hack to force the dialog to re-render when the sale data changes
+  // A better solution might involve a more robust state management approach or key prop manipulation
+  const findLatestSaleData = (saleId: string) => {
+    return state.sales.find(s => s.id === saleId) || null;
+  }
+
+  const handleSetSelectedSale = (sale: Sale | null) => {
+    if (sale) {
+      setSelectedSale(findLatestSaleData(sale.id));
+    } else {
+      setSelectedSale(null);
+    }
+  }
+
   return (
     <>
       <div className="flex items-center justify-between mb-6">
@@ -78,7 +92,7 @@ export default function HistoryView() {
                     ₹{sale.total.toFixed(2)}
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button variant="outline" size="icon" onClick={() => setSelectedSale(sale)}>
+                    <Button variant="outline" size="icon" onClick={() => handleSetSelectedSale(sale)}>
                       <Eye className="h-4 w-4" />
                       <span className="sr-only">View Details</span>
                     </Button>
@@ -91,8 +105,8 @@ export default function HistoryView() {
       </Card>
       <SaleDetailDialog
         isOpen={!!selectedSale}
-        setIsOpen={() => setSelectedSale(null)}
-        sale={selectedSale}
+        setIsOpen={() => handleSetSelectedSale(null)}
+        sale={selectedSale ? findLatestSaleData(selectedSale.id) : null}
       />
     </>
   );

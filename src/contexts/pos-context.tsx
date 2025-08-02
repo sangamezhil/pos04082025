@@ -13,7 +13,8 @@ type POSAction =
   | { type: 'BULK_ADD_PRODUCTS'; payload: Product[] }
   | { type: 'UPDATE_PRODUCT'; payload: Product }
   | { type: 'DELETE_PRODUCT'; payload: string }
-  | { type: 'ADD_SALE'; payload: { sale: Sale; cart: CartItem[] } };
+  | { type: 'ADD_SALE'; payload: { sale: Sale; cart: CartItem[] } }
+  | { type: 'UPDATE_SALE_PAYMENTS'; payload: { saleId: string; payments: Payment[] } };
 
 const initialProducts: Product[] = [
   { id: '1', name: 'Classic T-Shirt', price: 15.99, stock: 50, category: 'Apparel', imageUrl: 'https://images.unsplash.com/photo-1564864310852-e1e98eb07010?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBcHBhcmVsJTIwQ2xhc3NpYyUyMFQtU2hpcnR8ZW58MHx8fHwxNzU0MTM5MzM4fDA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890123' },
@@ -67,6 +68,14 @@ const posReducer = (state: POSState, action: POSAction): POSState => {
         ...state,
         sales: [...state.sales, sale],
         products: updatedProducts,
+      };
+    }
+    case 'UPDATE_SALE_PAYMENTS': {
+      return {
+        ...state,
+        sales: state.sales.map((sale) =>
+          sale.id === action.payload.saleId ? { ...sale, payments: action.payload.payments } : sale
+        ),
       };
     }
     default:
