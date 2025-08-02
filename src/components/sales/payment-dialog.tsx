@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { usePOS } from "@/contexts/pos-context";
-import { CreditCard, DollarSign } from "lucide-react";
-import type { CartItem } from "@/lib/types";
+import { CreditCard, DollarSign, Plus, Trash2 } from "lucide-react";
+import type { CartItem, Payment } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { Input } from "../ui/input";
+import { Badge } from "../ui/badge";
 
 interface PaymentDialogProps {
   isOpen: boolean;
@@ -32,15 +34,65 @@ export function PaymentDialog({
   onSuccess
 }: PaymentDialogProps) {
   const { dispatch } = usePOS();
-  const [paymentMethod, setPaymentMethod] = useState<'cash' | 'upi' | null>(null);
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [currentPaymentMethod, setCurrentPaymentMethod] = useState<'cash' | 'upi' | null>(null);
+  const [currentAmount, setCurrentAmount] = useState<number | string>("");
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
 
-  const handlePayment = () => {
-    if (!paymentMethod) {
-      toast({
-        title: "Payment method required",
-        description: "Please select a payment method.",
+  const paidAmount = useMemo(() => {
+    return payments.reduce((acc, p) => acc + p.amount, 0);
+  }, [payments]);
+
+  const remainingAmount = useMemo(() => {
+    return total - paidAmount;
+  }, [total, paidAmount]);
+
+  useEffect(() => {
+    if (isOpen) {
+      // When dialog opens, reset state
+      setPayments([]);
+      setCurrentPaymentMethod(null);
+      setCurrentAmount("");
+      setIsProcessing(false);
+    }
+  }, [isOpen]);
+  
+  useEffect(() => {
+    if(remainingAmount > 0 && !currentPaymentMethod) {
+       setCurrentAmount(remainingAmount);
+    }
+  }, [remainingAmount, currentPaymentMethod]);
+
+  const handleAddPayment = () => {
+    const amount = Number(currentAmount);
+    if (!currentPaymentMethod) {
+      toast({ title: "Select a payment method", variant: "destructive" });
+      return;
+    }
+    if (isNaN(amount) || amount <= 0) {
+      toast({ title: "Enter a valid amount", variant: "destructive" });
+      return;
+    }
+    if (amount > remainingAmount) {
+      toast({ title: "Amount exceeds remaining balance", description: `Remaining: ₹${remainingAmount.toFixed(2)}`, variant: "destructive" });
+      return;
+    }
+
+    setPayments([...payments, { method: currentPaymentMethod, amount }]);
+    setCurrentAmount("");
+    setCurrentPaymentMethod(null);
+  };
+  
+  const removePayment = (index: number) => {
+    setPayments(payments.filter((_, i) => i !== index));
+  }
+
+  const handleFinalizeSale = () => {
+    if (remainingAmount > 0.001) {
+       toast({
+        title: "Payment Incomplete",
+        description: `₹${remainingAmount.toFixed(2)} is still due.`,
         variant: "destructive",
       });
       return;
@@ -48,7 +100,8 @@ export function PaymentDialog({
     
     setIsProcessing(true);
 
-    // Simulate payment processing
+    const aggregatedPaymentMethod = payments.length > 1 ? 'upi' : payments[0]?.method || 'upi';
+
     setTimeout(() => {
       dispatch({
         type: "ADD_SALE",
@@ -57,7 +110,7 @@ export function PaymentDialog({
             id: new Date().toISOString(),
             items: cart,
             total,
-            paymentMethod,
+            paymentMethod: aggregatedPaymentMethod,
             date: new Date(),
           },
           cart
@@ -66,12 +119,11 @@ export function PaymentDialog({
 
       toast({
         title: "Payment Successful",
-        description: `Sale of ₹${total.toFixed(2)} processed via ${paymentMethod}.`,
+        description: `Sale of ₹${total.toFixed(2)} processed.`,
       });
       
       setIsProcessing(false);
       setIsOpen(false);
-      setPaymentMethod(null);
       onSuccess();
 
     }, 1000);
@@ -80,51 +132,104 @@ export function PaymentDialog({
   const handleOpenChange = (open: boolean) => {
     if (!isProcessing) {
       setIsOpen(open);
-      setPaymentMethod(null);
     }
   }
 
-
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Complete Payment</DialogTitle>
-          <DialogDescription>Select a payment method to finalize this sale.</DialogDescription>
+          <DialogDescription>Add one or more payments to complete the sale.</DialogDescription>
         </DialogHeader>
-        <div className="py-4">
-          <div className="text-center mb-6">
-            <p className="text-sm text-muted-foreground">Total Amount</p>
-            <p className="text-4xl font-bold tracking-tight">₹{total.toFixed(2)}</p>
+        
+        <div className="py-4 space-y-6">
+          <div className="text-center">
+              <p className="text-sm text-muted-foreground">Total Amount</p>
+              <p className="text-4xl font-bold tracking-tight">₹{total.toFixed(2)}</p>
           </div>
+
           <div className="grid grid-cols-2 gap-4">
-            <Button
-              variant="outline"
-              className={cn("h-24 flex-col gap-2", paymentMethod === 'cash' && 'border-primary ring-2 ring-primary')}
-              onClick={() => setPaymentMethod('cash')}
-            >
-              <DollarSign className="h-8 w-8" />
-              <span>Cash</span>
-            </Button>
-            <Button
-              variant="outline"
-              className={cn("h-24 flex-col gap-2", paymentMethod === 'upi' && 'border-primary ring-2 ring-primary')}
-              onClick={() => setPaymentMethod('upi')}
-            >
-              <CreditCard className="h-8 w-8" />
-              <span>UPI</span>
-            </Button>
+              <div className="p-4 border rounded-lg text-center">
+                  <p className="text-sm text-muted-foreground">Paid</p>
+                  <p className="text-2xl font-bold text-green-600">₹{paidAmount.toFixed(2)}</p>
+              </div>
+              <div className="p-4 border rounded-lg text-center">
+                  <p className="text-sm text-muted-foreground">Remaining</p>
+                  <p className="text-2xl font-bold text-red-600">₹{remainingAmount.toFixed(2)}</p>
+              </div>
           </div>
+          
+          {payments.length > 0 && (
+            <div className="space-y-2">
+              <h4 className="text-sm font-medium">Payments Added</h4>
+              <div className="space-y-2 rounded-md border p-2">
+                {payments.map((p, i) => (
+                  <div key={i} className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                       <Badge variant="secondary" className="capitalize">{p.method}</Badge>
+                       <p>₹{p.amount.toFixed(2)}</p>
+                    </div>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => removePayment(i)}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {remainingAmount > 0.001 && (
+            <div className="space-y-4">
+               <div className="grid grid-cols-2 gap-4">
+                  <Button
+                    variant="outline"
+                    className={cn("h-16 flex-col gap-1", currentPaymentMethod === 'cash' && 'border-primary ring-2 ring-primary')}
+                    onClick={() => setCurrentPaymentMethod('cash')}
+                  >
+                    <DollarSign className="h-6 w-6" />
+                    <span>Cash</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className={cn("h-16 flex-col gap-1", currentPaymentMethod === 'upi' && 'border-primary ring-2 ring-primary')}
+                    onClick={() => setCurrentPaymentMethod('upi')}
+                  >
+                    <CreditCard className="h-6 w-6" />
+                    <span>UPI</span>
+                  </Button>
+              </div>
+
+              <div className="flex gap-2">
+                <Input 
+                  type="number"
+                  placeholder="Amount"
+                  value={currentAmount}
+                  onChange={(e) => setCurrentAmount(e.target.value)}
+                  className="text-lg h-12"
+                />
+                <Button 
+                  size="icon" 
+                  className="h-12 w-12"
+                  onClick={handleAddPayment}
+                  disabled={!currentPaymentMethod || !currentAmount}
+                >
+                  <Plus />
+                </Button>
+              </div>
+            </div>
+          )}
+
         </div>
         <DialogFooter>
           <Button 
             type="button" 
             className="w-full" 
             size="lg"
-            onClick={handlePayment}
-            disabled={!paymentMethod || isProcessing}
+            onClick={handleFinalizeSale}
+            disabled={isProcessing || remainingAmount > 0.001}
           >
-            {isProcessing ? "Processing..." : `Pay ₹${total.toFixed(2)}`}
+            {isProcessing ? "Processing..." : `Finalize Sale`}
           </Button>
         </DialogFooter>
       </DialogContent>

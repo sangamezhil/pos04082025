@@ -14,6 +14,11 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface Payment {
+  method: 'cash' | 'upi';
+  amount: number;
+}
+
 export interface Sale {
   id: string;
   items: CartItem[];
