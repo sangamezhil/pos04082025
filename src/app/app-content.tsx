@@ -9,7 +9,7 @@ import { SidebarNav } from '@/components/sidebar-nav';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { LogOut, PanelLeft, User as UserIcon } from 'lucide-react';
+import { LogOut, PanelLeft, User as UserIcon, ChevronDown } from 'lucide-react';
 import LoginPage from './login/page';
 import ProtectedRoute from './protected-route';
 
@@ -75,11 +75,13 @@ export default function AppContent({
               </div>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="secondary" size="icon" className="rounded-full">
-                    <Avatar>
+                  <Button variant="ghost" className="flex items-center gap-2">
+                    <Avatar className="h-8 w-8">
                        <AvatarImage src={`https://avatar.vercel.sh/${user?.username}.png`} alt={user?.name} />
                        <AvatarFallback>{user ? getInitials(user.name) : <UserIcon />}</AvatarFallback>
                     </Avatar>
+                    <span className="hidden md:inline-block">{user?.name}</span>
+                    <ChevronDown className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
