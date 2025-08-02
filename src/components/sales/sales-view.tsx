@@ -175,7 +175,7 @@ export default function SalesView() {
           </Button>
         </CardHeader>
         <ScrollArea className="flex-1">
-          <CardContent className="p-4">
+          <CardContent className="p-4 h-full">
             {cart.length === 0 ? (
               <div className="flex items-center justify-center h-full">
                 <p className="text-center text-muted-foreground py-16">
