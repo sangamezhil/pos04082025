@@ -67,13 +67,13 @@ export function BulkImportDialog({ isOpen, setIsOpen }: BulkImportDialogProps) {
                 throw new Error(`Row ${rowNum} has a duplicate barcode: ${row.barcode}.`);
             }
             return {
-                id: new Date().toISOString() + `-${index}`,
+                id: crypto.randomUUID(),
                 name: String(row.name),
                 price: Number(row.price),
                 stock: Number(row.stock),
                 category: String(row.category),
                 barcode: String(row.barcode),
-                imageUrl: `https://placehold.co/300x300.png?text=${encodeURIComponent(row.name)}`,
+                imageUrl: `https://placehold.co/300x300.png`,
             };
         });
 

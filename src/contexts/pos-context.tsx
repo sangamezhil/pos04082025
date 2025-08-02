@@ -27,14 +27,14 @@ type POSAction =
 
 
 const initialProducts: Product[] = [
-  { id: '1', name: 'Classic T-Shirt', price: 15.99, stock: 50, category: 'Apparel', imageUrl: 'https://images.unsplash.com/photo-1564864310852-e1e98eb07010?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBcHBhcmVsJTIwQ2xhc3NpYyUyMFQtU2hpcnR8ZW58MHx8fHwxNzU0MTM5MzM4fDA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890123' },
-  { id: '2', name: 'Denim Jeans', price: 49.99, stock: 30, category: 'Apparel', imageUrl: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxBcHBhcmVsJTIwRGVuaW0lMjBKZWFuc3xlbnwwfHx8fDE3NTQxMzkzMzh8MA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890124' },
-  { id: '3', name: 'Running Shoes', price: 79.99, stock: 25, category: 'Footwear', imageUrl: 'https://images.unsplash.com/photo-1511317590834-e985451ca5c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxGb290d2VhciUyMFJ1bm5pbmclMjBTaG9lc3xlbnwwfHx8fDE3NTQxMzkzMzd8MA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890125' },
-  { id: '4', name: 'Leather Wallet', price: 25.00, stock: 60, category: 'Accessories', imageUrl: 'https://images.unsplash.com/photo-1676276550349-580c49631496?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxBY2Nlc3NvcmllcyUyMExlYXRoZXIlMjBXYWxsZXR8ZW58MHx8fHwxNzU0MTM5MzM3fDA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890126' },
-  { id: '5', name: 'Sunglasses', price: 19.99, stock: 40, category: 'Accessories', imageUrl: 'https://images.unsplash.com/photo-1559070081-648fb00b2ed1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxBY2Nlc3NvcmllcyUyMFN1bmdsYXNzZXN8ZW58MHx8fHwxNzU0MTM5MzM3fDA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890127' },
-  { id: '6', name: 'Hoodie', price: 35.50, stock: 35, category: 'Apparel', imageUrl: 'https://images.unsplash.com/photo-1594308482008-40c1396b4dff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBcHBhcmVsJTIwSG9vZGllfGVufDB8fHx8MTc1NDEzOTMzN3ww&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890128' },
-  { id: '7', name: 'Beanie', price: 12.00, stock: 70, category: 'Accessories', imageUrl: 'https://images.unsplash.com/photo-1641760395906-8bf9c07b5a2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxBY2Nlc3NvcmllcyUyMEJlYW5pZXxlbnwwfHx8fDE3NTQxMzkzMzd8MA&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890129' },
-  { id: '8', name: 'Sneakers', price: 55.00, stock: 20, category: 'Footwear', imageUrl: 'https://images.unsplash.com/photo-1542325059222-f8a794ccf28d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxGb290d2VhciUyMFNuZWFrZXJzfGVufDB8fHx8MTc1NDEzOTMzN3ww&ixlib=rb-4.1.0&q=80&w=1080', barcode: '1234567890130' },
+  { id: '1', name: 'Classic T-Shirt', price: 15.99, stock: 50, category: 'Apparel', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890123' },
+  { id: '2', name: 'Denim Jeans', price: 49.99, stock: 30, category: 'Apparel', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890124' },
+  { id: '3', name: 'Running Shoes', price: 79.99, stock: 25, category: 'Footwear', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890125' },
+  { id: '4', name: 'Leather Wallet', price: 25.00, stock: 60, category: 'Accessories', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890126' },
+  { id: '5', name: 'Sunglasses', price: 19.99, stock: 40, category: 'Accessories', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890127' },
+  { id: '6', name: 'Hoodie', price: 35.50, stock: 35, category: 'Apparel', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890128' },
+  { id: '7', name: 'Beanie', price: 12.00, stock: 70, category: 'Accessories', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890129' },
+  { id: '8', name: 'Sneakers', price: 55.00, stock: 20, category: 'Footwear', imageUrl: 'https://placehold.co/300x300.png', barcode: '1234567890130' },
 ];
 
 const initialCompanyProfile: CompanyProfile = {

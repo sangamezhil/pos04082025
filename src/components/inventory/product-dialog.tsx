@@ -98,8 +98,8 @@ export function ProductDialog({
       dispatch({
         type: "ADD_PRODUCT",
         payload: {
-          id: new Date().toISOString(),
-          imageUrl: `https://placehold.co/300x300.png/png?text=${encodeURIComponent(data.name)}`,
+          id: crypto.randomUUID(),
+          imageUrl: `https://placehold.co/300x300.png`,
           ...data,
         },
       });

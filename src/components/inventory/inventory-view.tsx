@@ -30,6 +30,7 @@ import { BulkImportDialog } from "./bulk-import-dialog";
 import type { Product } from "@/lib/types";
 import { MoreHorizontal, PlusCircle, Trash2, Pencil, Upload } from "lucide-react";
 import Image from "next/image";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 export default function InventoryView() {
   const { state, dispatch } = usePOS();
@@ -85,6 +86,7 @@ export default function InventoryView() {
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[80px]">Image</TableHead>
                 <TableHead>Name</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead>Barcode</TableHead>
@@ -98,6 +100,12 @@ export default function InventoryView() {
             <TableBody>
               {state.products.map((product) => (
                 <TableRow key={product.id}>
+                  <TableCell>
+                    <Avatar className="h-10 w-10 rounded-md">
+                      <AvatarImage src={product.imageUrl} alt={product.name} data-ai-hint={`${product.category} ${product.name}`} />
+                      <AvatarFallback className="rounded-md">{product.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                  </TableCell>
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>{product.category}</TableCell>
                   <TableCell>{product.barcode}</TableCell>
