@@ -18,6 +18,6 @@ export interface Sale {
   id: string;
   items: CartItem[];
   total: number;
-  paymentMethod: 'cash' | 'card';
+  paymentMethod: 'cash' | 'upi';
   date: Date;
 }

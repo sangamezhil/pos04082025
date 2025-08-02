@@ -32,7 +32,7 @@ export function PaymentDialog({
   onSuccess
 }: PaymentDialogProps) {
   const { dispatch } = usePOS();
-  const [paymentMethod, setPaymentMethod] = useState<'cash' | 'card' | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<'cash' | 'upi' | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
 
@@ -108,11 +108,11 @@ export function PaymentDialog({
             </Button>
             <Button
               variant="outline"
-              className={cn("h-24 flex-col gap-2", paymentMethod === 'card' && 'border-primary ring-2 ring-primary')}
-              onClick={() => setPaymentMethod('card')}
+              className={cn("h-24 flex-col gap-2", paymentMethod === 'upi' && 'border-primary ring-2 ring-primary')}
+              onClick={() => setPaymentMethod('upi')}
             >
               <CreditCard className="h-8 w-8" />
-              <span>Card</span>
+              <span>UPI</span>
             </Button>
           </div>
         </div>
