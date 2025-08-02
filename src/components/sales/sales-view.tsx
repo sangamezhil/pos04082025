@@ -1,22 +1,29 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { usePOS } from "@/contexts/pos-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { Plus, Minus, Trash2, XCircle } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Plus, Minus, Trash2, XCircle, Search, Camera } from "lucide-react";
 import type { Product, CartItem } from "@/lib/types";
 import { PaymentDialog } from "./payment-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 
 export default function SalesView() {
   const { state } = usePOS();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    searchInputRef.current?.focus();
+  }, []);
 
   const addToCart = (product: Product) => {
     setCart((prevCart) => {
@@ -39,15 +46,24 @@ export default function SalesView() {
           return prevCart;
         }
       }
-      return [
-        ...prevCart,
-        {
-          productId: product.id,
-          name: product.name,
-          price: product.price,
-          quantity: 1,
-        },
-      ];
+      if (product.stock > 0) {
+        return [
+          ...prevCart,
+          {
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: 1,
+          },
+        ];
+      } else {
+        toast({
+            title: "Out of stock",
+            description: `${product.name} is currently out of stock.`,
+            variant: "destructive"
+        });
+        return prevCart;
+      }
     });
   };
 
@@ -87,6 +103,12 @@ export default function SalesView() {
     0
   );
 
+  const filteredProducts = useMemo(() => {
+    return state.products.filter(product =>
+      product.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [state.products, searchTerm]);
+
   return (
     <div className="grid md:grid-cols-[1fr_350px] gap-8 h-[calc(100vh-theme(spacing.28))]">
       <div className="flex flex-col">
@@ -94,9 +116,23 @@ export default function SalesView() {
           <h2 className="text-2xl font-bold tracking-tight">Products</h2>
           <p className="text-muted-foreground">Select products to add to the cart.</p>
         </div>
+        <div className="relative mb-4">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input
+            ref={searchInputRef}
+            placeholder="Search products or scan barcode..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10 pr-20"
+          />
+          <Button variant="outline" size="icon" className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8">
+            <Camera className="h-4 w-4" />
+            <span className="sr-only">Scan Barcode</span>
+          </Button>
+        </div>
         <ScrollArea className="flex-1">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pr-4">
-            {state.products.map((product) => (
+            {filteredProducts.map((product) => (
               <Card
                 key={product.id}
                 className="cursor-pointer hover:shadow-lg transition-shadow duration-200 flex flex-col justify-center text-center"
@@ -108,6 +144,11 @@ export default function SalesView() {
                 </CardContent>
               </Card>
             ))}
+             {filteredProducts.length === 0 && (
+              <div className="col-span-full text-center py-10">
+                <p className="text-muted-foreground">No products found for "{searchTerm}"</p>
+              </div>
+            )}
           </div>
         </ScrollArea>
       </div>
