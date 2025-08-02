@@ -94,7 +94,7 @@ export function ProductDialog({
         type: "ADD_PRODUCT",
         payload: {
           id: new Date().toISOString(),
-          imageUrl: "https://placehold.co/300x300",
+          imageUrl: "https://placehold.co/300x300.png",
           ...data,
         },
       });
