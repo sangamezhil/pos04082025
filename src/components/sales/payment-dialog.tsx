@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -39,6 +40,7 @@ export function PaymentDialog({
   const [currentAmount, setCurrentAmount] = useState<number | string>("");
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
+  const addButtonRef = useRef<HTMLButtonElement>(null);
 
   const paidAmount = useMemo(() => {
     return payments.reduce((acc, p) => acc + p.amount, 0);
@@ -63,6 +65,12 @@ export function PaymentDialog({
        setCurrentAmount(remainingAmount);
     }
   }, [remainingAmount, payments]);
+  
+  useEffect(() => {
+    if (currentAmount && addButtonRef.current) {
+      addButtonRef.current.focus();
+    }
+  }, [currentAmount]);
 
   const handleAddPayment = () => {
     const amount = Number(currentAmount);
@@ -207,8 +215,10 @@ export function PaymentDialog({
                   value={currentAmount}
                   onChange={(e) => setCurrentAmount(e.target.value)}
                   className="text-lg h-12"
+                  autoFocus
                 />
-                <Button 
+                <Button
+                  ref={addButtonRef}
                   size="icon" 
                   className="h-12 w-12"
                   onClick={handleAddPayment}
