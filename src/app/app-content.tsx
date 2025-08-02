@@ -9,7 +9,7 @@ import { SidebarNav } from '@/components/sidebar-nav';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { LogOut, PanelLeft, User as UserIcon, ChevronDown, Building } from 'lucide-react';
+import { LogOut, PanelLeft, User as UserIcon, Building, ChevronDown } from 'lucide-react';
 import LoginPage from './login/page';
 import ProtectedRoute from './protected-route';
 import Link from 'next/link';
@@ -105,7 +105,7 @@ export default function AppContent({
                 </DropdownMenuContent>
               </DropdownMenu>
             </header>
-            <main className="flex-1 p-4 md:p-6 overflow-y-auto">
+            <main className="flex-1 p-4 md:p-6 flex flex-col">
               {children}
             </main>
           </SidebarInset>
