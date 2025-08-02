@@ -4,14 +4,8 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ShoppingCart, Package, BarChart2, History, Users } from "lucide-react";
-
-import {
-  SidebarContent,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-} from "@/components/ui/sidebar";
 import { useAuth } from "@/contexts/auth-context";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/", label: "Sales", icon: ShoppingCart, roles: ['admin', 'cashier'] },
@@ -21,7 +15,11 @@ const navItems = [
   { href: "/users", label: "Users", icon: Users, roles: ['admin'] },
 ];
 
-export function SidebarNav() {
+interface SidebarNavProps {
+  isMobile?: boolean;
+}
+
+export function SidebarNav({ isMobile = false }: SidebarNavProps) {
   const pathname = usePathname();
   const { user } = useAuth();
 
@@ -32,24 +30,41 @@ export function SidebarNav() {
   if (!user) {
     return null;
   }
+  
+  if (isMobile) {
+    return (
+       <>
+        {accessibleNavItems.map((item) => (
+            <Link 
+              key={item.href}
+              href={item.href} 
+              className={cn(
+                "flex items-center gap-4 px-2.5",
+                pathname === item.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <item.icon className="h-5 w-5" />
+              {item.label}
+            </Link>
+        ))}
+       </>
+    );
+  }
 
   return (
-    <SidebarContent>
-      <SidebarMenu>
-        {accessibleNavItems.map((item) => (
-          <SidebarMenuItem key={item.href}>
-            <Link href={item.href}>
-              <SidebarMenuButton
-                isActive={pathname === item.href}
-                tooltip={item.label}
-              >
-                <item.icon />
-                <span>{item.label}</span>
-              </SidebarMenuButton>
-            </Link>
-          </SidebarMenuItem>
-        ))}
-      </SidebarMenu>
-    </SidebarContent>
+    <>
+      {accessibleNavItems.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          className={cn(
+            "transition-colors hover:text-foreground",
+            pathname === item.href ? "text-foreground" : "text-muted-foreground"
+          )}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </>
   );
 }
