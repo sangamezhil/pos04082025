@@ -99,19 +99,10 @@ export default function SalesView() {
             {state.products.map((product) => (
               <Card
                 key={product.id}
-                className="overflow-hidden cursor-pointer hover:shadow-lg transition-shadow duration-200 flex flex-col"
+                className="cursor-pointer hover:shadow-lg transition-shadow duration-200 flex flex-col justify-center text-center"
                 onClick={() => addToCart(product)}
               >
-                <div className="relative aspect-square">
-                  <Image
-                    src={product.imageUrl}
-                    alt={product.name}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={`${product.category} ${product.name}`}
-                  />
-                </div>
-                <CardContent className="p-3 flex-1">
+                <CardContent className="p-4 flex-1">
                   <h3 className="font-semibold text-sm truncate">{product.name}</h3>
                   <p className="text-sm text-muted-foreground">₹{product.price.toFixed(2)}</p>
                 </CardContent>
