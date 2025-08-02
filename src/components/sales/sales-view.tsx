@@ -4,7 +4,7 @@
 import { useState, useMemo, useRef, useEffect } from "react";
 import { usePOS } from "@/contexts/pos-context";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
@@ -203,7 +203,7 @@ export default function SalesView() {
               <div className="space-y-4">
                 {cart.map((item) => (
                   <div key={item.productId} className="flex items-center gap-4">
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <p className="font-medium truncate">{item.name}</p>
                       <p className="text-sm text-muted-foreground">
                         ₹{item.price.toFixed(2)}
@@ -220,7 +220,7 @@ export default function SalesView() {
                       >
                         <Minus className="h-3 w-3" />
                       </Button>
-                      <span>{item.quantity}</span>
+                      <span className="w-4 text-center">{item.quantity}</span>
                       <Button
                         variant="outline"
                         size="icon"
@@ -238,7 +238,7 @@ export default function SalesView() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                      className="h-8 w-8 text-muted-foreground hover:text-destructive shrink-0"
                       onClick={() => removeFromCart(item.productId)}
                     >
                       <Trash2 className="h-4 w-4" />
