@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -84,14 +85,11 @@ export default function InventoryView() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="hidden w-[100px] sm:table-cell">
-                  <span className="sr-only">Image</span>
-                </TableHead>
                 <TableHead>Name</TableHead>
                 <TableHead>Category</TableHead>
-                <TableHead className="hidden md:table-cell">Barcode</TableHead>
-                <TableHead className="hidden md:table-cell">Price</TableHead>
-                <TableHead className="hidden md:table-cell">Stock</TableHead>
+                <TableHead>Barcode</TableHead>
+                <TableHead>Price</TableHead>
+                <TableHead>Stock</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -100,23 +98,13 @@ export default function InventoryView() {
             <TableBody>
               {state.products.map((product) => (
                 <TableRow key={product.id}>
-                  <TableCell className="hidden sm:table-cell">
-                    <Image
-                      alt="Product image"
-                      className="aspect-square rounded-md object-cover"
-                      height="64"
-                      src={product.imageUrl}
-                      width="64"
-                      data-ai-hint={`${product.category} ${product.name}`}
-                    />
-                  </TableCell>
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>{product.category}</TableCell>
-                  <TableCell className="hidden md:table-cell">{product.barcode}</TableCell>
-                  <TableCell className="hidden md:table-cell">
+                  <TableCell>{product.barcode}</TableCell>
+                  <TableCell>
                     ₹{product.price.toFixed(2)}
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">
+                  <TableCell>
                     {product.stock}
                   </TableCell>
                   <TableCell>
