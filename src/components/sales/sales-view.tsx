@@ -177,9 +177,11 @@ export default function SalesView() {
         <ScrollArea className="flex-1">
           <CardContent className="p-4">
             {cart.length === 0 ? (
-              <p className="text-center text-muted-foreground py-16">
-                Your cart is empty
-              </p>
+              <div className="flex items-center justify-center h-full">
+                <p className="text-center text-muted-foreground py-16">
+                  Your cart is empty
+                </p>
+              </div>
             ) : (
               <div className="space-y-4">
                 {cart.map((item) => (
@@ -230,27 +232,25 @@ export default function SalesView() {
             )}
           </CardContent>
         </ScrollArea>
-        <CardFooter className="flex-col mt-auto p-4">
-          <Separator className="mb-4" />
-          <div className="w-full space-y-2 text-sm">
-            <div className="flex justify-between font-bold text-base">
-              <span>Total</span>
-              <span>₹{total.toFixed(2)}</span>
+        {cart.length > 0 && (
+          <CardFooter className="flex-col mt-auto p-4">
+            <Separator className="mb-4" />
+            <div className="w-full space-y-2 text-sm">
+              <div className="flex justify-between font-bold text-base">
+                <span>Total</span>
+                <span>₹{total.toFixed(2)}</span>
+              </div>
             </div>
-             <div className="flex justify-between text-muted-foreground">
-              <span></span>
-              <span>Sale price includes GST 18%</span>
-            </div>
-          </div>
-          <Button
-            className="w-full mt-4"
-            size="lg"
-            disabled={cart.length === 0}
-            onClick={() => setIsPaymentDialogOpen(true)}
-          >
-            Process Payment
-          </Button>
-        </CardFooter>
+            <Button
+              className="w-full mt-4"
+              size="lg"
+              disabled={cart.length === 0}
+              onClick={() => setIsPaymentDialogOpen(true)}
+            >
+              Process Payment
+            </Button>
+          </CardFooter>
+        )}
       </Card>
       <PaymentDialog
         isOpen={isPaymentDialogOpen}
