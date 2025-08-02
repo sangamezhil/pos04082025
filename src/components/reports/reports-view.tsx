@@ -38,13 +38,16 @@ export default function ReportsView() {
 
     const totalRevenue = state.sales.reduce((acc, sale) => acc + sale.total, 0);
     const revenueToday = salesToday.reduce((acc, sale) => acc + sale.total, 0);
-    const revenueTodayCash = salesToday
-      .filter(s => s.paymentMethod === 'cash')
-      .reduce((acc, sale) => acc + sale.total, 0);
-    const revenueTodayUpi = salesToday
-      .filter(s => s.paymentMethod === 'upi')
-      .reduce((acc, sale) => acc + sale.total, 0);
 
+    const revenueTodayCash = salesToday
+      .flatMap(s => s.payments)
+      .filter(p => p.method === 'cash')
+      .reduce((acc, p) => acc + p.amount, 0);
+
+    const revenueTodayUpi = salesToday
+      .flatMap(s => s.payments)
+      .filter(p => p.method === 'upi')
+      .reduce((acc, p) => acc + p.amount, 0);
 
     const productSales: { [key: string]: { name: string; quantity: number } } = {};
     state.sales.forEach((sale) => {

@@ -108,8 +108,6 @@ export function PaymentDialog({
     
     setIsProcessing(true);
 
-    const aggregatedPaymentMethod = payments.length > 1 ? 'upi' : payments[0]?.method || 'upi';
-
     setTimeout(() => {
       dispatch({
         type: "ADD_SALE",
@@ -118,7 +116,7 @@ export function PaymentDialog({
             id: new Date().toISOString(),
             items: cart,
             total,
-            paymentMethod: aggregatedPaymentMethod,
+            payments: payments,
             date: new Date(),
           },
           cart

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
-import type { Product, Sale, CartItem } from '@/lib/types';
+import type { Product, Sale, CartItem, Payment } from '@/lib/types';
 
 interface POSState {
   products: Product[];
